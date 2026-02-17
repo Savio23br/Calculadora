@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto test00</title>
+    <style>
+        body{
+            background-color: rgb(15, 72, 72);
+            display: flex;
+            flex-direction: column;
+            color: white;
+            align-items: center;
+        }
+        h1{
+            color: rgb(151, 176, 198);
+            font-size: 56px;
+            text-align: center;
+        }
+        div{
+            width: 79%;
+            height: 56vh;
+            border-radius: 24px;
+            margin: 23px;
+        }
+        #geral{
+            position: relative;
+            display: flex;
+            background-color: rgb(8, 55, 55);
+            width: 79%;
+            height: 80vh;
+            border-radius: 24px;
+            align-items:center;
+            align-content: space-around;
+            flex-direction: column;
+            margin: 10px;
+        }#mensagem{
+            color: black;
+            padding: 0;
+            background-color:aquamarine;
+            box-shadow: 6px 6px 15px rgb(7, 44, 44);
+            border-radius: 24px;
+            width: 76%;
+            height: 12vh;
+            align-content: center;
+            text-align: center;
+            font-size: 12pt;
+            font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        }
+        a{
+            font-family: Arial, Helvetica, sans-serif;
+            color: brown;
+            font-size: 55px;
+        }
+        #calculadora{
+            background-color: rgb(26, 137, 100);
+            padding: 6px;
+        }
+        #tcd{
+            background-color: aquamarine;
+            margin: 20px;
+            border-radius: 12px;
+            width: 90%;
+        }
+        td{
+            border-radius: 12px;
+            color: black;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding: 19px;
+            border-collapse: collapse;
+            border: 3px black solid;
+        }
+        td:hover{
+            background-color: rgb(206, 227, 87);
+            transition: 0.2s;
+        }
+        td:active{
+            background-color: brown;
+            scale: 0.75;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Calculadora</h1>
+<div id="geral">
+    <div id="mensagem">
+        <p>...88error</p>
+    </div>
+    <div id="calculadora">
+        <table id="tcd">
+            <tr>
+                <td>1</td><td>2</td><td>3</td><td>+</td>
+            </tr>
+            <tr>
+                <td>4</td><td>5</td><td>6</td><td>-</td>
+            </tr>
+            <tr>
+                <td>7</td><td>8</td><td>9</td><td>x</td>
+            </tr>
+            <tr>
+                <td>CE</td><td>0</td><td>/</td><td>=</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<script>
+var mesg = document.getElementById("mensagem")
+var texto = document.getElementById("texto")
+var h = document.getElementsByTagName("h1")[0]
+mesg.innerText=".....esperando....."
+var vr1="";
+var vr2="";
+var box=0;
+var op;
+var bt1=document.getElementsByTagName("td")[0].addEventListener("click",() =>digitar(1))
+var bt2=document.getElementsByTagName("td")[1].addEventListener("click",() =>digitar(2))
+var bt3=document.getElementsByTagName("td")[2].addEventListener("click",() =>digitar(3))
+var bt4=document.getElementsByTagName("td")[3].addEventListener("click",() =>operar(0))
+var bt5=document.getElementsByTagName("td")[4].addEventListener("click",() =>digitar(4))
+var bt6=document.getElementsByTagName("td")[5].addEventListener("click",() =>digitar(5))
+var bt7=document.getElementsByTagName("td")[6].addEventListener("click",() =>digitar(6))
+var bt8=document.getElementsByTagName("td")[7].addEventListener("click",() =>operar(1))
+var bt9=document.getElementsByTagName("td")[8].addEventListener("click",() =>digitar(7))
+var bt10=document.getElementsByTagName("td")[9].addEventListener("click",() =>digitar(8))
+var bt11=document.getElementsByTagName("td")[10].addEventListener("click",() =>digitar(9))
+var bt12=document.getElementsByTagName("td")[11].addEventListener("click",() =>operar(2))
+var bt13=document.getElementsByTagName("td")[12].addEventListener("click",() =>operar(4))
+var bt14=document.getElementsByTagName("td")[13].addEventListener("click",() =>digitar(0))
+var bt15=document.getElementsByTagName("td")[14].addEventListener("click",() =>operar(3))
+var bt16=document.getElementsByTagName("td")[15].addEventListener("click",() =>resultar())
+
+function digitar(v){
+    if(mesg.innerText ==".....esperando....."){
+        mesg.innerText = ""
+    }
+    v=String(v)
+    switch(box){
+        case 0:
+            vr1=String(vr1)
+            vr1+=v;
+        break;
+        case 1:
+            vr2=String(vr2)
+            vr2+=v;
+        break;
+        default:
+            mesg.innerText+="Erro:apenas 2 valores por operação";
+        break;
+    }
+    mesg.innerText +=` ${v}` ;
+}
+function operar(key){
+    op=key;
+    switch (key) {
+        case 0:
+            box++;
+            mesg.innerText+=" + "
+            break;
+        case 1:
+            box++;
+            mesg.innerText+=" - "
+            break;
+        case 2:
+            box++;
+            mesg.innerText+=" x "
+            break;
+        case 3:
+            box++;
+            mesg.innerText+=" / "
+            break;
+        case 4:
+            mesg.innerText=""
+            vr1=0
+            vr2=""
+            box=0;
+            key=null;
+            break;
+        default:
+            break;
+    }
+}
+function resultar(){
+    if(box == 1){
+        if(vr2 !== ""){
+            vr1=Number(vr1);
+            vr2=Number(vr2);
+            mesg.innerText=""
+            switch (op) {
+                case 0:
+                        mesg.innerText=vr1+vr2;
+                        vr1=vr1+vr2;
+                    break;
+                case 1:
+                        mesg.innerText=vr1-vr2;
+                        vr1=vr1-vr2;
+                    break;
+                case 2:
+                        mesg.innerText=vr1*vr2;
+                        vr1=vr1*vr2;
+                    break;
+                case 3:
+                        mesg.innerText=vr1/vr2;
+                        vr1=vr1/vr2;
+                    break;
+                default:
+                    mesg.innerText="Error: operação invalida";
+                    break;
+            }
+        }
+    }
+                        vr2=""
+                        box=0;
+                        key=null;
+}
+</script>    
+</body>
+</html>
